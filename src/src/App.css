@@ -1,0 +1,416 @@
+/* ──────────────────────────────────────────────
+   アプリ全体レイアウト
+────────────────────────────────────────────── */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ──────────────────────────────────────────────
+   ヘッダー
+────────────────────────────────────────────── */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.app-header__title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--color-text);
+}
+
+/* ──────────────────────────────────────────────
+   メインコンテンツ
+────────────────────────────────────────────── */
+.app-main {
+  flex: 1;
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ──────────────────────────────────────────────
+   フッターツールバー
+────────────────────────────────────────────── */
+.app-toolbar {
+  display: flex;
+  gap: 10px;
+  padding: 16px 0 24px;
+  border-top: 1px solid var(--color-border);
+}
+
+/* ──────────────────────────────────────────────
+   汎用ボタン
+────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
+  font-family: inherit;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+.btn--primary:hover {
+  background: var(--color-primary-hover);
+}
+
+.btn--secondary {
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+.btn--secondary:hover {
+  background: var(--color-border);
+}
+
+.btn--danger {
+  background: var(--color-danger);
+  color: #fff;
+}
+.btn--danger:hover {
+  background: var(--color-danger-hover);
+}
+
+.btn--icon {
+  padding: 6px 10px;
+  font-size: 16px;
+  background: transparent;
+  color: var(--color-text-muted);
+  border: none;
+}
+.btn--icon:hover {
+  color: var(--color-text);
+}
+
+/* ──────────────────────────────────────────────
+   フォームセクション
+────────────────────────────────────────────── */
+.form-section {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: 0 2px 8px var(--color-shadow);
+}
+
+/* ──────────────────────────────────────────────
+   期間フォーム
+────────────────────────────────────────────── */
+.period-form__title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.period-form__row {
+  display: flex;
+  gap: 16px;
+}
+
+.period-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  margin-bottom: 12px;
+}
+
+.period-form__label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.period-form__input {
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  font-size: 14px;
+  font-family: inherit;
+  transition: border-color 0.15s;
+}
+.period-form__input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.period-form__error {
+  font-size: 13px;
+  color: var(--color-danger);
+  margin-bottom: 8px;
+}
+
+.period-form__actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* ──────────────────────────────────────────────
+   期間リスト
+────────────────────────────────────────────── */
+.period-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.period-list__empty {
+  text-align: center;
+  color: var(--color-text-muted);
+  padding: 40px 0;
+  font-size: 14px;
+}
+
+/* ──────────────────────────────────────────────
+   進捗バーカード
+────────────────────────────────────────────── */
+.progress-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  box-shadow: 0 1px 4px var(--color-shadow);
+  transition: box-shadow 0.15s;
+}
+
+.progress-card--editing {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.15);
+}
+
+.progress-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.progress-card__title {
+  font-size: 15px;
+  font-weight: 600;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.progress-card__actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.progress-card__dates {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-bottom: 8px;
+}
+
+.progress-card__bar-wrapper {
+  height: 10px;
+  background: var(--color-surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+
+.progress-card__bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.progress-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.progress-card__pct {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.progress-card__remaining {
+  color: var(--color-text-muted);
+}
+
+/* ──────────────────────────────────────────────
+   設定パネルオーバーレイ
+────────────────────────────────────────────── */
+.settings-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.settings-panel {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: 28px 28px 24px;
+  width: min(400px, 90vw);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.settings-panel__title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.settings-panel__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.settings-panel__field--checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.settings-panel__label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.settings-panel__select {
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.settings-panel__select:focus {
+  outline: 2px solid var(--color-primary);
+}
+
+.settings-panel__checkbox {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--color-primary);
+}
+
+.settings-panel__actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+  justify-content: flex-end;
+}
+
+/* ──────────────────────────────────────────────
+   通知バナー
+────────────────────────────────────────────── */
+.notice-container {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 200;
+  max-width: 360px;
+}
+
+.notice-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  animation: slide-in 0.2s ease;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.notice-success { background: #d1fae5; color: #065f46; }
+.notice-error   { background: #fee2e2; color: #991b1b; }
+.notice-warning { background: #fef3c7; color: #92400e; }
+.notice-info    { background: #dbeafe; color: #1e40af; }
+
+.notice-message {
+  flex: 1;
+}
+
+.notice-close {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  opacity: 0.6;
+  line-height: 1;
+  font-family: inherit;
+}
+.notice-close:hover {
+  opacity: 1;
+}
+
+/* ──────────────────────────────────────────────
+   レスポンシブ
+────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .period-form__row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .progress-card__dates {
+    font-size: 11px;
+  }
+}
+
